@@ -1,0 +1,13 @@
+import { usePlayback } from '../../contexts/PlaybackContext';
+
+import ButtonPlayGreen from '../button/ButtonPlayGreen';
+import SongLyrics from './SongLyrics';
+export default function InfoContent({ track }) {
+  const { play } = usePlayback();
+  return (
+    <div className="flex flex-col gap-6">
+      <ButtonPlayGreen label={`Play ${track.name}`} onClick={() => play(track)} />
+      <SongLyrics />
+    </div>
+  );
+}

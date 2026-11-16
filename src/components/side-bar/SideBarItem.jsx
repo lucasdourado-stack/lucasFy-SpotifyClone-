@@ -1,12 +1,15 @@
-const SideBarItem = ({ link, label, icone: Icone }) => {
+const SideBarItem = ({ link, label, icon: Icon }) => {
   return (
     <div>
-        <a href={link} className="flex items-center gap-4 text-zinc-400 hover:text-white transition-colors font-semibold">
-         {Icone && <Icone />}
-         {label}
-        </a>
+      <a
+        href={link}
+        className="flex items-center gap-4 text-spotify-font-gray hover:text-spotify-silver transition-colors font-semibold"
+      >
+        {Icon && <Icon />}
+        {label}
+      </a>
     </div>
-  )
-}
+  );
+};
 
-export default SideBarItem
+export default SideBarItem;

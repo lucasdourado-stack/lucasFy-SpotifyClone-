@@ -1,29 +1,70 @@
-import { useOutletContext } from "react-router-dom";
+import { useAuth } from '../contexts/AuthContext';
+import { useCatalog } from '../contexts/CatalogContext';
+import { useLibrary } from '../contexts/LibraryContext';
+import { useState } from 'react';
 
-import CompactedGrid from "../components/corpo-centro/CompactedGrid";
-import BarraFiltros from "../components/corpo-centro/BarraFIltros";
-import MusicaGrid from "../components/corpo-centro/MusicaGrid";
-import Greeting from "../components/corpo-centro/greeting";
+import PlaylistGrid from '../components/home/PlaylistGrid';
+import FilterBar from '../components/home/FilterBar';
+import TrackCarousel from '../components/home/TrackCarousel';
+import ArtistGrid from '../components/catalog/ArtistGrid';
+import PlaylistShelf from '../components/catalog/PlaylistShelf';
+import SectionHeading from '../components/shared/SectionHeading';
+import LibraryEmptyState from '../components/side-bar/LibraryEmptyState';
+import EmptyState from '../components/shared/EmptyState';
 
-const Home = () => {
-  const { setCurrentSong } = useOutletContext();
-
+export default function Home() {
+  const { catalog } = useCatalog();
+  const { user } = useAuth();
+  const { playlists, likedTrackIds, openCreate } = useLibrary();
+  const [filter, setFilter] = useState('All');
+  const likedTracks = catalog.tracks.filter((track) => likedTrackIds.includes(track.id));
   return (
-    <div className="h-full min-h-0 flex flex-col bg-linear-to-t from-spotify-dark from-70% to-zinc-400/60 hover:to-green-500/60 transition-colors duration-300 rounded-lg p-6 overflow-y-auto min-w-0 gap-6   ">
-      <div className="flex flex-col gap-6">
-        <Greeting name="Lucas" />
-
-        <BarraFiltros />
-      </div>
-
-      <CompactedGrid />
-
-      <MusicaGrid title="Feitas para você" setCurrentSong={setCurrentSong} />
-      <MusicaGrid title="Feitas para você" setCurrentSong={setCurrentSong} />
-      <MusicaGrid title="Feitas para você" setCurrentSong={setCurrentSong} />
-      <MusicaGrid title="Feitas para você" setCurrentSong={setCurrentSong} />
+    <div className="flex min-h-full min-w-0 flex-col gap-6 rounded-lg bg-linear-to-b to-spotify-dark from-spotify-green-bright/70 to-10% p-3 @min-[480px]:p-6">
+      {user ? (
+        <>
+          <FilterBar value={filter} onChange={setFilter} />
+          {filter === 'Podcasts' ? (
+            <EmptyState
+              title="Podcasts are coming soon"
+              message="Your music is ready to play. Explore your playlists while we add more to the catalog."
+              back={false}
+            />
+          ) : (
+            <>
+              {playlists.length ? (
+                <PlaylistGrid playlists={playlists.slice(0, 8)} />
+              ) : (
+                <LibraryEmptyState user={user} onCreate={openCreate} />
+              )}
+              {playlists.length > 0 && (
+                <PlaylistShelf title="Your playlists" playlists={playlists} />
+              )}
+              {likedTracks.length > 0 && (
+                <TrackCarousel title="Your liked songs" tracks={likedTracks} />
+              )}
+              {catalog.sections.map((section) => (
+                <TrackCarousel
+                  key={section.id}
+                  title={section.title}
+                  tracks={catalog.getSectionTracks(section)}
+                />
+              ))}
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          <TrackCarousel
+            title="Trending songs"
+            tracks={catalog.getSectionTracks(catalog.sections[0] ?? { trackIds: [] })}
+          />
+          <section className="py-2 @min-[480px]:p-4">
+            <SectionHeading title="Popular artists" to="/artists" />
+            <ArtistGrid artists={catalog.artists.slice(0, 8)} />
+          </section>
+          <PlaylistShelf title="Playlists to explore" playlists={catalog.playlists} />
+        </>
+      )}
     </div>
   );
-};
-
-export default Home;
+}

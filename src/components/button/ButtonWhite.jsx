@@ -1,11 +1,11 @@
-
-
-const ButtonWhite = ({label}) => {
+const ButtonWhite = ({ label }) => {
   return (
     <div>
-      <button className='bg-white text-black font-bold px-6 py-2 rounded-full hover:scale-105 transition-transform cursor-pointer'>{label}</button>
+      <button className="bg-spotify-silver text-spotify-black font-bold px-6 py-2 rounded-full hover:scale-105 transition-transform cursor-pointer">
+        {label}
+      </button>
     </div>
-  )
-}
+  );
+};
 
-export default ButtonWhite
+export default ButtonWhite;

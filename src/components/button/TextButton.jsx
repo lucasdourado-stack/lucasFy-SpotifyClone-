@@ -1,10 +1,11 @@
-
-const TextButton = ({label}) => {
+const TextButton = ({ label }) => {
   return (
     <div>
-            <button className='text-zinc-400 font-bold hover:text-white hover:scale-105 transition-all cursor-pointer'>{label}</button>
+      <button className="text-spotify-font-gray font-bold hover:text-spotify-silver hover:scale-105 transition-all cursor-pointer">
+        {label}
+      </button>
     </div>
-  )
-}
+  );
+};
 
-export default TextButton
+export default TextButton;

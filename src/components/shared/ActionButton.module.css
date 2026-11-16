@@ -1,0 +1,5 @@
+@reference '../../../style.css';
+
+.button {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spotify-green disabled:cursor-not-allowed disabled:opacity-50;
+}
