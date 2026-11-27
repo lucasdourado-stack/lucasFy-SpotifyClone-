@@ -28,7 +28,7 @@ export default function PlaylistDetails() {
     );
   const tracks = playlist.getTracks(catalog.tracks);
   return (
-    <article className="min-h-full overflow-hidden rounded-lg bg-spotify-dark">
+    <article className="min-h-full overflow-hidden rounded-lg bg-spotify-dark text-white">
       <CollectionHero
         kind="Playlist"
         title={playlist.title}

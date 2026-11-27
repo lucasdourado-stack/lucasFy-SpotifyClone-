@@ -16,7 +16,7 @@ function PlaylistTile({ playlist }) {
         className="mb-3 aspect-square w-full rounded-md object-cover shadow-lg"
       />
       <div className="flex items-center justify-between gap-2">
-        <h3 className="truncate text-sm font-bold">{playlist.title}</h3>
+        <h3 className="truncate text-sm font-bold ">{playlist.title}</h3>
         <NowPlayingIndicator playlistId={playlist.id} />
       </div>
       <p className="mt-1 line-clamp-2 text-xs leading-5 text-spotify-font-gray">
