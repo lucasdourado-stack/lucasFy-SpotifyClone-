@@ -85,10 +85,10 @@ Local registration queues a WelcomeMail and the worker delivers it to Mailpit. F
 
 For production, use a PHP 8.3 Laravel host and a managed MySQL database. Configure APP_KEY, APP_URL, FRONTEND_URL, database and SMTP credentials in the hosting environment, set APP_DEBUG=false, persist storage/app/public, run php artisan storage:link, apply migrations and configure a queue worker. Use HTTPS and strong production credentials. Set VITE_API_URL in the front-end host and rebuild. Run composer audit --no-dev before publishing.
 
-No cloud API, remote database or GitHub push has been performed. Public deployment and real Mailtrap delivery remain delivery requirements.
+See [Railway deployment](docs/RAILWAY.md) for service configuration. Actual Mailtrap SMTP delivery still requires the owner’s credentials.
 
-## Laravel 11 security exception
+## Laravel 11 security exceptions
 
-The requested Laravel 11 is 11.57.2. Composer identified framework advisories and blocked installation. The owner authorized only the nine identified advisory IDs for this local environment. The ignored back/.local/composer/config.json scopes those exceptions to this project when COMPOSER_HOME points to back/.local/composer. No global Composer setting disables security checks, and production does not receive this file.
+This course project keeps Laravel 11 as requested. On 2026-12-07, the owner accepted the 27 identified Laravel framework advisories for this project and its Railway deployment. The exact advisory IDs and approval reason are listed under config.audit.ignore in composer.json. Composer audit remains enabled; new, unapproved advisories still fail the build. These exceptions do not mean the vulnerabilities are fixed.
 
-Production deployment remains blocked by unresolved advisories; do not copy the local exception file to production. Before publishing, resolve the dependency advisories or agree on an acceptable supported Laravel version with the instructor. Local authorization does not authorize a production bypass.
+The earlier local Composer configuration remains scoped to the development environment. No global Composer audit protection was disabled.
