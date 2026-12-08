@@ -81,11 +81,11 @@ Factories use FakerPHP. DatabaseSeeder imports audio fixtures from back/resource
 
 ## Mailtrap and deployment status
 
-Local registration queues a WelcomeMail and the worker delivers it to Mailpit. For the required Mailtrap test, create a Mailtrap Email Sandbox and copy its SMTP settings into back/.env: MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD and MAIL_ENCRYPTION. Then restart the Laravel server and queue worker. Do not commit .env. Actual Mailtrap delivery remains unverified until those credentials exist.
+Local registration queues a WelcomeMail and the worker delivers it to Mailpit. On Railway Trial, outbound SMTP is blocked, so the Mailtrap sandbox uses the HTTPS transport: set MAIL_MAILER=mailtrap, MAILTRAP_INBOX_ID and MAILTRAP_API_TOKEN in the API and worker variables. Keep credentials out of Git. The same Mailable is used by both transports; sandbox messages are captured inside Mailtrap and are not delivered to real inboxes.
 
 For production, use a PHP 8.3 Laravel host and a managed MySQL database. Configure APP_KEY, APP_URL, FRONTEND_URL, database and SMTP credentials in the hosting environment, set APP_DEBUG=false, persist storage/app/public, run php artisan storage:link, apply migrations and configure a queue worker. Use HTTPS and strong production credentials. Set VITE_API_URL in the front-end host and rebuild. Run composer audit --no-dev before publishing.
 
-See [Railway deployment](docs/RAILWAY.md) for service configuration. Actual Mailtrap SMTP delivery still requires the owner’s credentials.
+See [Railway deployment](docs/RAILWAY.md) for service configuration. Sandbox delivery requires the owner-approved Mailtrap API token.
 
 ## Laravel 11 security exceptions
 

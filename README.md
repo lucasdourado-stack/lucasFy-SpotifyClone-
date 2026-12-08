@@ -32,4 +32,4 @@ Private configuration lives in front/.env and back/.env. Dependencies, generated
 - [API health](https://api-production-89e0045d.up.railway.app/api/health)
 - [Railway setup](back/docs/RAILWAY.md)
 
-Production uses the real Laravel API and MySQL. Create an account through Sign up. Mailtrap SMTP credentials are still pending; welcome messages currently use the server log mailer.
+Production uses the real Laravel API and MySQL. Create an account through Sign up. Queued welcome emails use the Mailtrap Sandbox HTTPS API. Delivery from the production registration flow was verified on 2026-12-08. Test messages are captured in Mailtrap instead of real recipient inboxes.

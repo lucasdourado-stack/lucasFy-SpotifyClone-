@@ -10,7 +10,7 @@ Attach a persistent volume at /app/storage/app/public before starting. Set APP_E
 
 For first-time catalog import, set SEED_CATALOG=true, SEED_MEDIA_ROOT=/app/resources/media, SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (at least 12 characters). Audio and artwork are imported into the real database and storage volume. No default demo account is created in production. Set SEED_CATALOG=false after the first successful import. Keep admin secrets in Railway variables, never in Git.
 
-Configure Mailtrap SMTP using MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD and MAIL_FROM_ADDRESS. Delivery remains pending until real Mailtrap credentials exist.
+Railway Trial, Free and Hobby block outbound SMTP. Use the HTTPS sandbox transport instead: MAIL_MAILER=mailtrap, MAILTRAP_INBOX_ID and MAILTRAP_API_TOKEN. Store the dedicated sandbox token only in Railway variables. Give the mail worker references to the API service variables, including the two MAILTRAP values. Captured messages appear in the Mailtrap sandbox rather than real recipient inboxes.
 
 The build runs Composer audit with only the 27 Laravel framework advisories explicitly accepted by the owner on 2026-12-07. Exceptions are stored in this project composer.json and never disable audit globally. New advisories still fail the audit.
 
@@ -20,7 +20,7 @@ Root directory: /front. Keep the Railpack builder, npm run build and automatic V
 
 ## Mail worker
 
-Use /back as its root with the same database, APP_KEY, APP_URL and SMTP settings as the API. Override the start command with php artisan queue:work --sleep=3 --tries=3 --backoff=10. Disable its healthcheck and public domain. The worker does not need the upload volume.
+Use /back as its root with the same database, APP_KEY, APP_URL and mail settings as the API. Override the start command with sh -c "php artisan config:clear && exec php artisan queue:work --sleep=3 --tries=3 --backoff=10". Disable its healthcheck and public domain. The worker does not need the upload volume.
 
 ## Verification
 
