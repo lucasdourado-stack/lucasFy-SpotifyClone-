@@ -48,7 +48,7 @@ Set VITE_API_URL=http://127.0.0.1:8000/api in .env and restart Vite. LUCASFY_API
 
 `vercel.json` and `netlify.toml` provide SPA fallback routing. Build command: `npm run build`. Output directory: `dist`. Configure `VITE_API_URL` in the hosting environment when connecting Laravel.
 
-The source repository already has a GitHub remote. No push or hosted deployment has been performed by these changes. `node_modules`, `dist` and private environment files are excluded by `.gitignore`.
+The application is deployed at [lucasfy.up.railway.app](https://lucasfy.up.railway.app), with the Laravel API, MySQL and a mail worker on Railway. Production uses the real API. `node_modules`, `dist` and private environment files are excluded by `.gitignore`.
 
 ## Verification
 
